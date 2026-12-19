@@ -1,0 +1,6 @@
+{
+  "name": "RL Junk Removal",
+  "description": "Local property services in Maryville, Tennessee — junk removal, jobsite cleanup, moving assistance, landscaping, and seasonal services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

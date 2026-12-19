@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #09120e;
+  --color-pine-950: #0a1f17;
+  --color-pine-900: #0f2c21;
+  --color-pine-800: #164030;
+
+  --color-stone-50: #f6f4ee;
+  --color-stone-100: #ece9e0;
+  --color-stone-200: #d9d4c7;
+  --color-ink: #111613;
+  --color-ink-muted: #4b544e;
+
+  --color-acid: #b5f23a;
+  --color-acid-hover: #c5f75b;
+  --color-moss: #3f6a0b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #09120e;
+    color: #f5f4ef;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b5f23a;
+    outline-offset: 3px;
+  }
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-image-fade {
+  animation: fadeZoomIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeZoomIn {
+  from {
+    opacity: 0.35;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .service-image-fade {
+    animation: none;
+  }
+}
